@@ -1,66 +1,129 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+'use client';
 
-export default function Home() {
+import { useState } from 'react';
+import { toast } from 'react-toastify';
+import { useRouter } from 'next/navigation';
+
+import { HeaderTitle } from '@/components/HeaderTitle';
+import { Input } from '@/components/Input';
+import { Button } from '@/components/Button';
+import { useAuth } from '@/contexts/AuthContext';
+
+import styled from 'styled-components';
+
+import Link from 'next/link';
+
+const Main = styled.main`
+  background-color: #ffffff;
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px; 
+`;
+
+const Card = styled.div`
+  width: 100%;
+  max-width: 400px;
+
+  padding: 40px 32px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+`;
+
+const Form = styled.form`
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+`;
+
+const Actions = styled.div`
+  width: 100%;
+  margin-top: 16px;
+
+  display: flex;
+  flex-direction: column;
+  
+  text-align: center;
+`;
+
+export default function Login() {
+  const { api, login } = useAuth();
+
+  const router = useRouter();
+
+  const [formData, setFormData] = useState({
+    email: '',
+    password: '',
+  });
+  const [loading, setLoading] = useState(false);
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.id]: e.target.value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+
+    try {
+      const response = await api.post('/auth/login', formData);
+
+      if (response.status === 200) {
+        login(response.data.data.token);
+        toast.success('Login efetuado com sucesso!');
+        router.push('/questionnaire');
+      }
+    } catch (error) {
+      toast.error(`Erro: ${error.response?.data?.message || 'Email ou senha inválidos.'}`);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <Main>
+      <Card>
+        <HeaderTitle
+          title="Bem-Vindo"
+          subtitle="você chegou. tá tudo bem agora."
         />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+
+        <Form onSubmit={handleSubmit}>
+          <Input
+            label="Digite seu email"
+            id="email"
+            type="email"
+            required
+            value={formData.email}
+            onChange={handleChange}
+          />
+          <Input
+            label="Digite sua senha"
+            id="password"
+            type="password"
+            required
+            value={formData.password}
+            onChange={handleChange}
+          />
+
+          <Actions>
+            <Button type="submit" variant="primary" disabled={loading}>
+              {loading ? 'ENTRANDO...' : 'ENTRAR'}
+            </Button>
+
+            <Button as={Link} href="/register" variant="link">
+              Não tem uma conta? Cadastre-se aqui
+            </Button>
+          </Actions>
+        </Form>
+      </Card>
+    </Main>
   );
 }

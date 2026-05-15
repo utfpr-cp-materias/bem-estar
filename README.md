@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bem-Estar App 💙 (Frontend)
 
-## Getting Started
+Este é o repositório do frontend para a aplicação de gerenciamento de Bem-Estar, desenvolvido como projeto acadêmico. A aplicação foca no monitoramento emocional dos usuários através de um onboarding interativo e check-ins diários.
 
-First, run the development server:
+## Tecnologias Utilizadas
+
+* **Next.js**
+* **JavaScript** (ES6+)
+* **Styled Components**
+* **Axios**
+* **React Context API** (Gerenciamento global de autenticação)
+* **React Toastify** (Feedbacks visuais de erro e sucesso)
+
+---
+
+## Pré-requisitos
+
+Antes de começar, você precisará ter instalado em sua máquina:
+
+1. [Node.js](https://nodejs.org/) (Versão 18 ou superior).
+2. O **Backend** do projeto configurado e **rodando localmente na porta 3000**.
+
+---
+
+## Instalação e Configuração
+
+1. **Clone o repositório:**
+```bash
+git clone https://github.com/utfpr-cp-materias/bem-estar.git
+cd bem-estar
+
+```
+
+
+2. **Instale as dependências:**
+```bash
+npm install
+```
+
+
+3. **Configure as Variáveis de Ambiente:**
+Na raiz do projeto, crie um arquivo chamado `.env` e adicione a URL da sua API:
+```env
+NEXT_PUBLIC_API_URL=http://localhost:3000/api
+```
+
+---
+
+## Como rodar o projeto
+
+**Atenção:** Devido às configurações de segurança de **CORS** da API, este frontend **precisa obrigatoriamente** rodar na porta **5173**.
+
+Para iniciar o servidor de desenvolvimento, utilize:
+
+```bash
+npm run dev -- -p 5173
+
+```
+
+*Ou, se você já alterou o script no `package.json`:*
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Acesse [http://localhost:5173](http://localhost:5173) no seu navegador.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Estrutura (atual) do Projeto
 
-## Learn More
+* `/src/app`: Rotas da aplicação (Login, Cadastro, Questionário).
+* `/src/components`: Componentes reutilizáveis (Button, Input, Header).
+* `/src/contexts`: Gerenciamento de estado global (Autenticação e Instância API).
+* `register/page.js`: Implementação de cadastro com tela intermediária de sucesso.
+* `questionnaire/page.js`: Fluxo dinâmico de perguntas com barra de progresso.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Observações Importantes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Persistência de Login:** O token de acesso (JWT) é armazenado no `localStorage` para manter o usuário conectado mesmo após fechar o navegador.
+2. **Segurança (CORS):** Caso encontre erros de requisição, verifique se o backend possui o `CORS_ORIGIN` configurado para `http://localhost:5173`.
+3. **Backend Local:** Certifique-se de que o banco de dados PostgreSQL e o servidor Node.js (Backend) estejam ativos antes de realizar o login ou cadastro.
