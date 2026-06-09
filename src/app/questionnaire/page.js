@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 
 import { Button } from '@/components/Button';
+import { ReportFeedback } from '@/components/ReportFeedback';
 
 import styled, { css } from 'styled-components';
 
@@ -142,6 +143,7 @@ export default function Questionnaire() {
   const [step, setStep] = useState(0);
   const [questions, setQuestions] = useState([]);
   const [answers, setAnswers] = useState({});
+  const [reportData, setReportData] = useState(null);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -200,7 +202,11 @@ export default function Questionnaire() {
         }))
       };
 
-      await api.post('/questionnaire/submit', payload);
+      const response = await api.post('/questionnaire/submit', payload);
+
+      if (response.data?.data?.report) {
+        setReportData(response.data.data.report);
+      }
 
       setStep(questions.length + 1);
     } catch (error) {
@@ -247,7 +253,7 @@ export default function Questionnaire() {
   }
 
   // Tela final questionario
-  if (step > questions.length) {
+  if (step === questions.length + 1) {
     return (
       <Main>
         <Card>
@@ -259,11 +265,22 @@ export default function Questionnaire() {
           </IntroWrapper>
 
           <Actions>
-            <Button onClick={finishQuestionnaire}>SEGUIR ➔</Button>
+            <Button onClick={() => setStep(questions.length + 2)}>SEGUIR ➔</Button>
             <Button onClick={handleBack} variant="link">Voltar</Button>
           </Actions>
         </Card>
       </Main>
+    );
+  }
+
+  // Tela de Feedback
+  if (step === questions.length + 2) {
+    return (
+      <ReportFeedback
+        report={reportData}
+        onNavigateToSpace={finishQuestionnaire}
+        onGoBack={() => setStep(questions.length + 1)}
+      />
     );
   }
 
