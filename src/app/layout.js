@@ -19,6 +19,7 @@ export default function RootLayout({ children }) {
     <html lang="pt-BR">
       <body
         className={poppins.className}
+        suppressHydrationWarning={true}
         style={{ margin: 0, padding: 0, boxSizing: 'border-box' }}
       >
         <AuthProvider>

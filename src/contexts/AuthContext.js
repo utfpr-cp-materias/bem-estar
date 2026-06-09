@@ -12,7 +12,7 @@ export function AuthProvider({ children }) {
   useEffect(() => {
     const storedToken = localStorage.getItem('token');
     if (storedToken) {
-      // eslint-disable-next-line
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setToken(storedToken);
     }
     setLoadingAuth(false);
@@ -24,14 +24,17 @@ export function AuthProvider({ children }) {
     });
 
     instance.interceptors.request.use((config) => {
-      if (token) {
-        config.headers.Authorization = `Bearer ${token}`;
+      if (typeof window !== 'undefined') {
+        const currentToken = localStorage.getItem('token');
+        if (currentToken) {
+          config.headers.Authorization = `Bearer ${currentToken}`;
+        }
       }
       return config;
     });
 
     return instance;
-  }, [token]);
+  }, []);
 
   const login = (newToken) => {
     localStorage.setItem('token', newToken);
