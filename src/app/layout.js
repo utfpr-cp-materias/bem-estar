@@ -4,6 +4,8 @@ import 'react-toastify/dist/ReactToastify.css';
 
 import { Poppins } from 'next/font/google';
 
+import { AuthGuard } from '@/components/AuthGuard';
+
 const poppins = Poppins({
   weight: ['300', '400', '500', '600', '700'],
   subsets: ['latin'],
@@ -23,7 +25,10 @@ export default function RootLayout({ children }) {
         style={{ margin: 0, padding: 0, boxSizing: 'border-box' }}
       >
         <AuthProvider>
-          {children}
+          <AuthGuard>
+            {children}
+          </AuthGuard>
+
           <ToastContainer />
         </AuthProvider>
       </body>

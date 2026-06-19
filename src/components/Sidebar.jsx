@@ -95,12 +95,13 @@ const HelpIcon = styled.div`
   color: #fff;
   cursor: pointer;
 
-  button {
+  a {
     width: 32px;
     height: 32px;
 
     background: none;
     color: #fff;
+    text-decoration: none;
 
     border: 2px solid white;
     border-radius: 50%;
@@ -110,6 +111,11 @@ const HelpIcon = styled.div`
     justify-content: center;
 
     font-size: 18px;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
   }
 `;
 
@@ -147,11 +153,19 @@ export function Sidebar() {
           <NavItem>
             <NavLink href="/goals" $active={pathname.startsWith('/goals')}>Meta</NavLink>
           </NavItem>
+
+          <NavItem>
+            <NavLink href="/reports" $active={pathname.startsWith('/reports')}>Relatório</NavLink>
+          </NavItem>
+
+          <NavItem>
+            <NavLink href="/profile" $active={pathname.startsWith('/profile')}>Perfil</NavLink>
+          </NavItem>
         </NavList>
       </nav>
 
       <HelpIcon>
-        <button>?</button>
+        <Link href="/support">?</Link>
       </HelpIcon>
     </SidebarContainer>
   );

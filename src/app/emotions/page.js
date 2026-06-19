@@ -28,8 +28,6 @@ const MainContent = styled.main`
 
   display: flex;
   flex-direction: column;
-  
-  position: relative;
 `;
 
 const Header = styled.div`
@@ -60,16 +58,14 @@ const Content = styled.div`
 
   display: flex;
   flex-direction: column;
+
+  overflow: auto;
 `;
 
 const ListContainer = styled.div`
-  flex: 1;
-
   display: flex;
   flex-direction: column;
   gap: 16px;
-  
-  overflow-y: auto;
 `;
 
 const EntryCard = styled.div`
@@ -120,7 +116,7 @@ const AddButton = styled.button`
   border: none;
   background-color: #6E7BFF;
 
-  position: absolute;
+  position: fixed;
   bottom: 40px;
   right: 40px;
 
