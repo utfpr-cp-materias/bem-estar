@@ -66,6 +66,7 @@ const TextBody = styled.div`
   
   p {
     margin-bottom: 16px;
+    white-space: pre-wrap;
   }
 `;
 
